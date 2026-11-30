@@ -40,7 +40,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description,
       url: absoluteUrl(`/operador/${slug}`),
       type: 'website',
-    }
+      images: [
+        {
+          url: absoluteUrl('/brand/ododex-og.png'),
+          width: 1200,
+          height: 630,
+          alt: `${title} · Ododex`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [absoluteUrl('/brand/ododex-og.png')],
+    },
   };
 }
 

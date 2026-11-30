@@ -18,7 +18,21 @@ export const metadata: Metadata = {
     description: CALCULATOR_META_DESCRIPTION,
     url: absoluteUrl('/calculadora'),
     type: 'website',
-  }
+    images: [
+      {
+        url: absoluteUrl('/brand/ododex-og.png'),
+        width: 1200,
+        height: 630,
+        alt: `${CALCULATOR_META_TITLE} · Ododex`,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: CALCULATOR_META_TITLE,
+    description: CALCULATOR_META_DESCRIPTION,
+    images: [absoluteUrl('/brand/ododex-og.png')],
+  },
 };
 
 export default function CalculadoraPage() {
