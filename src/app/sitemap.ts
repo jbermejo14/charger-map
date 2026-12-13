@@ -1,12 +1,15 @@
 import type { MetadataRoute } from 'next';
-import { getGlobalSummary, getAllStationSlugs } from '@/lib/data';
+import { getGlobalSummary } from '@/lib/data';
 import { absoluteUrl } from '@/lib/site';
+import { isIndexableOperator } from '@/lib/seo';
 
 export const dynamic = 'force-static';
 
+const SITEMAP_LAST_MODIFIED = new Date('2026-12-13T00:00:00Z');
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const summary = getGlobalSummary();
-  const lastModified = new Date();
+  const lastModified = SITEMAP_LAST_MODIFIED;
 
   const routes: MetadataRoute.Sitemap = [
     {
@@ -45,25 +48,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // Operadores
+  // Operadores (solo operadores con al menos 2 puntos; los de 1 punto llevan noindex)
   for (const op of summary.operadores) {
-    routes.push({
-      url: absoluteUrl(`/operador/${op.slug}`),
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    });
-  }
-
-  // Fichas individuales de puntos de recarga
-  const stationSlugs = getAllStationSlugs();
-  for (const s of stationSlugs) {
-    routes.push({
-      url: absoluteUrl(`/punto/${s.slug}`),
-      lastModified,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    });
+    if (isIndexableOperator(op.total_puntos)) {
+      routes.push({
+        url: absoluteUrl(`/operador/${op.slug}`),
+        lastModified,
+        changeFrequency: 'weekly',
+        priority: 0.7,
+      });
+    }
   }
 
   return routes;

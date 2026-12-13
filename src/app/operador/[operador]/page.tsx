@@ -5,7 +5,7 @@ import { getGlobalSummary, getOperatorBySlug } from '@/lib/data';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import { AdSlot } from '@/components/AdSlot';
 import { absoluteUrl } from '@/lib/site';
-import { operatorMetaDescription, operatorMetaTitle, readableOperatorName } from '@/lib/seo';
+import { isIndexableOperator, operatorMetaDescription, operatorMetaTitle, readableOperatorName } from '@/lib/seo';
 import { Building2, Zap, MapPin, ChevronRight, ShieldCheck } from 'lucide-react';
 
 export const dynamicParams = false;
@@ -32,6 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    ...(!isIndexableOperator(op.total_puntos) ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: absoluteUrl(`/operador/${slug}`),
     },

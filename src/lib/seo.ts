@@ -225,6 +225,14 @@ function seoIsValidDescription(text: string): boolean {
   return text.length >= SEO_DESCRIPTION_MIN && text.length <= SEO_DESCRIPTION_MAX;
 }
 
+/** Número mínimo de estaciones para indexar la página propia de un operador en buscadores. */
+export const OPERATOR_MIN_POINTS_FOR_INDEX = 2;
+
+/** True cuando el operador tiene suficientes estaciones para merecer indexación propia. */
+export function isIndexableOperator(totalPuntos: number): boolean {
+  return totalPuntos >= OPERATOR_MIN_POINTS_FOR_INDEX;
+}
+
 /**
  * Elige la descripción: recorre las variantes de la más rica a la más corta, completa con frases de
  * relleno las que se quedan por debajo de 120 caracteres y devuelve la primera que queda entre 120 y 160.

@@ -7,6 +7,9 @@ import { absoluteUrl } from '@/lib/site';
 import { CALCULATOR_META_DESCRIPTION, CALCULATOR_META_TITLE } from '@/lib/seo';
 import { Calculator as CalcIcon, Info, Zap, ShieldCheck } from 'lucide-react';
 
+const CROSS_SECTION_ELECTRICO = '/es/electrico-vs-gasolina';
+const CROSS_SECTION_RENTING = '/es/renting-vs-compra';
+
 export const metadata: Metadata = {
   title: CALCULATOR_META_TITLE,
   description: CALCULATOR_META_DESCRIPTION,
@@ -87,7 +90,11 @@ export default function CalculadoraPage() {
               <ShieldCheck className="h-3.5 w-3.5 text-positive" /> Transparencia en Tarifas
             </h3>
             <p>
-              El coste final depende del operador y de la app de recarga o abono que utilices (muchas apps ofrecen interoperabilidad con tarifas diferentes al operador físico). Introduce en el campo de precio la tarifa real que te facture tu proveedor habitual.
+              El coste final depende del operador y de la app de recarga o abono que utilices (muchas apps ofrecen interoperabilidad con tarifas diferentes al operador físico). Introduce en el campo de precio la tarifa real que te facture tu proveedor habitual. Si quieres ver cuánto supone frente a repostar carburante, compara en la calculadora{' '}
+              <a href={CROSS_SECTION_ELECTRICO} className="font-semibold text-accent underline">
+                coche eléctrico vs gasolina
+              </a>{' '}
+              o evalúa <a href={CROSS_SECTION_RENTING} className="font-semibold text-accent underline">renting o compra</a>.
             </p>
           </div>
         </div>
